@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictor UI Clone</title>
+    <style>
+        :root {
+            --bg-color: #0d0221;
+            --card-bg: #1a0b2e;
+            --accent-color: #bc13fe;
+            --text-color: #ffffff;
+            --secondary-text: #a5a5a5;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(90deg, #1e054d, #3b0a7d);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+        }
+
+        .status-online {
+            color: #00ff88;
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .prediction-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7em;
+            color: var(--secondary-text);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .seq-tag {
+            background: rgba(188, 19, 254, 0.1);
+            border: 1px solid var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .card-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .time-val {
+            font-size: 2.2em;
+            font-weight: 800;
+            font-family: monospace;
+        }
+
+        .time-val span {
+            color: var(--accent-color);
+        }
+
+        .multiplier-val {
+            font-size: 2.2em;
+            font-weight: 900;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #6a11cb);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .history-title {
+            align-self: flex-start;
+            max-width: 400px;
+            margin: 10px auto;
+            color: var(--secondary-text);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <div style="font-weight: bold; font-size: 0.9em;">Predic by RIJA OFFPRED</div>
+            <div class="status-online">● ONLINE</div>
+        </div>
+        <div style="text-align: right; font-size: 0.7em;">
+            <div style="color: #00ff88;">BET261.MG</div>
+            <div>TLS ENCRYPTED</div>
+        </div>
+    </div>
+
+    <div id="app"></div>
+
+    <div class="history-title">🕒 HISTORIQUE</div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictor UI Clone</title>
+    <style>
+        :root {
+            --bg-color: #0d0221;
+            --card-bg: #1a0b2e;
+            --accent-color: #bc13fe;
+            --text-color: #ffffff;
+            --secondary-text: #a5a5a5;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(90deg, #1e054d, #3b0a7d);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+        }
+
+        .status-online {
+            color: #00ff88;
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .prediction-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7em;
+            color: var(--secondary-text);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .seq-tag {
+            background: rgba(188, 19, 254, 0.1);
+            border: 1px solid var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .card-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .time-val {
+            font-size: 2.2em;
+            font-weight: 800;
+            font-family: monospace;
+        }
+
+        .time-val span {
+            color: var(--accent-color);
+        }
+
+        .multiplier-val {
+            font-size: 2.2em;
+            font-weight: 900;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #6a11cb);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .history-title {
+            align-self: flex-start;
+            max-width: 400px;
+            margin: 10px auto;
+            color: var(--secondary-text);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <div style="font-weight: bold; font-size: 0.9em;">Predic by RIJA OFFPRED</div>
+            <div class="status-online">● ONLINE</div>
+        </div>
+        <div style="text-align: right; font-size: 0.7em;">
+            <div style="color: #00ff88;">BET261.MG</div>
+            <div>TLS ENCRYPTED</div>
+        </div>
+    </div>
+
+    <div id="app"></div>
+
+    <div class="history-title">🕒 HISTORIQUE</div>
+
+    <script>
+        const app = document.getElementById('app');
+
+        // Fonction pour générer des données aléatoires
+        function generateData(index) {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() + (index * 2));
+            const hours = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const secs = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+            
+            const mult = (Math.random() * (4.0 - 1.2) + 1.2).toFixed(2);
+            const progress = Math.floor(Math.random() * (100 - 60) + 60);
+
+            return `
+                <div class="prediction-card">
+                    <div class="card-top">
+                        <div class="seq-tag">SEQ #${index + 1}</div>
+                        <div>HEURE PRÉVUE</div>
+                        <div>OBJECTIF 🎯</div>
+                    </div>
+                    <div class="card-main">
+                        <div class="time-val">${hours}:${mins}<span>:${secs}</span></div>
+                        <div class="multiplier-val">${mult}x</div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: ${progress}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Afficher 3 cartes
+        let content = "";
+        for(let i=0; i<3; i++) {
+            content += generateData(i);
+        }
+        app.innerHTML = content;
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictor UI Clone</title>
+    <style>
+        :root {
+            --bg-color: #0d0221;
+            --card-bg: #1a0b2e;
+            --accent-color: #bc13fe;
+            --text-color: #ffffff;
+            --secondary-text: #a5a5a5;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(90deg, #1e054d, #3b0a7d);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+        }
+
+        .status-online {
+            color: #00ff88;
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .prediction-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7em;
+            color: var(--secondary-text);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .seq-tag {
+            background: rgba(188, 19, 254, 0.1);
+            border: 1px solid var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .card-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .time-val {
+            font-size: 2.2em;
+            font-weight: 800;
+            font-family: monospace;
+        }
+
+        .time-val span {
+            color: var(--accent-color);
+        }
+
+        .multiplier-val {
+            font-size: 2.2em;
+            font-weight: 900;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #6a11cb);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .history-title {
+            align-self: flex-start;
+            max-width: 400px;
+            margin: 10px auto;
+            color: var(--secondary-text);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <div style="font-weight: bold; font-size: 0.9em;">Predic by RIJA OFFPRED</div>
+            <div class="status-online">● ONLINE</div>
+        </div>
+        <div style="text-align: right; font-size: 0.7em;">
+            <div style="color: #00ff88;">BET261.MG</div>
+            <div>TLS ENCRYPTED</div>
+        </div>
+    </div>
+
+    <div id="app"></div>
+
+    <div class="history-title">🕒 HISTORIQUE</div>
+
+    <script>
+        const app = document.getElementById('app');
+
+        // Fonction pour générer des données aléatoires
+        function generateData(index) {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() + (index * 2));
+            const hours = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const secs = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+            
+            const mult = (Math.random() * (4.0 - 1.2) + 1.2).toFixed(2);
+            const progress = Math.floor(Math.random() * (100 - 60) + 60);
+
+            return `
+                <div class="prediction-card">
+                    <div class="card-top">
+                        <div class="seq-tag">SEQ #${index + 1}</div>
+                        <div>HEURE PRÉVUE</div>
+                        <div>OBJECTIF 🎯</div>
+                    </div>
+                    <div class="card-main">
+                        <div class="time-val">${hours}:${mins}<span>:${secs}</span></div>
+                        <div class="multiplier-val">${mult}x</div>
+                    </div>
+                    <div class="progress-container">
+                   <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictor UI Clone</title>
+    <style>
+        :root {
+            --bg-color: #0d0221;
+            --card-bg: #1a0b2e;
+            --accent-color: #bc13fe;
+            --text-color: #ffffff;
+            --secondary-text: #a5a5a5;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(90deg, #1e054d, #3b0a7d);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+        }
+
+        .status-online {
+            color: #00ff88;
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .prediction-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7em;
+            color: var(--secondary-text);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .seq-tag {
+            background: rgba(188, 19, 254, 0.1);
+            border: 1px solid var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .card-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .time-val {
+            font-size: 2.2em;
+            font-weight: 800;
+            font-family: monospace;
+        }
+
+        .time-val span {
+            color: var(--accent-color);
+        }
+
+        .multiplier-val {
+            font-size: 2.2em;
+            font-weight: 900;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #6a11cb);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .history-title {
+            align-self: flex-start;
+            max-width: 400px;
+            margin: 10px auto;
+            color: var(--secondary-text);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <div style="font-weight: bold; font-size: 0.9em;">Predic by RIJA OFFPRED</div>
+            <div class="status-online">● ONLINE</div>
+        </div>
+        <div style="text-align: right; font-size: 0.7em;">
+            <div style="color: #00ff88;">BET261.MG</div>
+            <div>TLS ENCRYPTED</div>
+        </div>
+    </div>
+
+    <div id="app"></div>
+
+    <div class="history-title">🕒 HISTORIQUE</div>
+
+    <script>
+        const app = document.getElementById('app');
+
+        // Fonction pour générer des données aléatoires
+        function generateData(index) {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() + (index * 2));
+            const hours = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const secs = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+            
+            const mult = (Math.random() * (4.0 - 1.2) + 1.2).toFixed(2);
+            const progress = Math.floor(Math.random() * (100 - 60) + 60);
+
+            return `
+                <div class="prediction-card">
+                    <div class="card-top">
+                        <div class="seq-tag">SEQ #${index + 1}</div>
+                        <div>HEURE PRÉVUE</div>
+                        <div>OBJECTIF 🎯</div>
+                    </div>
+                    <div class="card-main">
+                        <div class="time-val">${hours}:${mins}<span>:${secs}</span></div>
+                        <div class="multiplier-val">${mult}x</div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: ${progress}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Afficher 3 cartes
+        let content = "";
+        for(let i=0; i<3; i++) {
+            content += generateData(i);
+        }
+        app.innerHTML = content;
+    </script>
+</body>
+  </html>     <div class="progress-bar" style="width: ${progress}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Afficher 3 cartes
+        let content = "";
+        for(let i=0; i<3; i++) {
+            content += generateData(i);
+        }
+        app.innerHTML = content;
+    </script>
+</body>
+  </html>￼Enter
